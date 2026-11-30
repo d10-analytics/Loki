@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Retrospective"
+  short_description: "Run a whole-branch pre-merge review"
+  default_prompt: "Use $spec-retro to independently review a completed branch and its composition, resolve merge gates, correct branch-caused documentation drift, and obtain final-HEAD evidence."

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architecture Reset Repair"
+  short_description: "Reassess failed designs before approved repair"
+  default_prompt: "Use $architecture-reset-repair to reassess this failing approach from first principles and stop for my architecture decision before planning or implementation."
+

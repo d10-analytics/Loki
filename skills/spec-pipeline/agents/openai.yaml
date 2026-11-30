@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spec Pipeline"
+  short_description: "Execute an approved spec with risk-selected roles"
+  default_prompt: "Use $spec-pipeline to execute an approved specification with risk-selected task loops."
+

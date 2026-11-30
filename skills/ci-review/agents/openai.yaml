@@ -1,0 +1,4 @@
+interface:
+  display_name: "CI Review"
+  short_description: "Faster, reliable CI: fix flakes, cut jobs and tests"
+  default_prompt: "Use $ci-review to review this repository's GitHub Actions CI and test suite for reliability, wall-clock time and cost, and report ranked, verified recommendations for my rulings."

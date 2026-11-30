@@ -1,0 +1,4 @@
+interface:
+  display_name: "Merge Conflict Repair"
+  short_description: "Repair PR merge conflicts or stop for decisions"
+  default_prompt: "Use $merge-conflict-repair to locate a pull request's or specification package's branch and checkout, diagnose its merge conflicts, repair straightforward ones and push the merge commit, or stop with decision-ready context for material conflicts."
