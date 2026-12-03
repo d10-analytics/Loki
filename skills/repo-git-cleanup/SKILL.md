@@ -60,27 +60,34 @@ containing the worktree at its path.
    `main` true) and local branch from the clone's `worktrees` and `branches`,
    recording exact paths, attachment (`head.branch`, null when detached), tip
    SHAs, and which worktree has `main` checked out, if any. A linked worktree
-   that is not clean or is `locked` makes only that worktree and its branch
-   ineligible; when its `head` is null (its `status` is not `ok`, as for every
-   `prunable` worktree), the branch is the one whose `checked_out_in` lists its
-   path. A clean
-   detached worktree is not automatically unsafe; classify its HEAD as an
+   that is dirty, `locked`, or unreadable (`status` is not `ok` and `prunable`
+   is false) makes only that worktree and its branch ineligible; when its `head`
+   is null, the branch is the one whose `checked_out_in` lists its path. An
+   unlocked `prunable` worktree has no directory left on disk, so its stale
+   registration is eligible for `git worktree prune`; its attached branch (from
+   `checked_out_in`, if any) is still evaluated independently under step 4 and
+   is deleted only if it passes proof or has explicit exception approval. A
+   clean detached worktree is not automatically unsafe; classify its HEAD as an
    anonymous cleanup candidate under step 4.
-2. Refresh `main` to the live remote head without requiring a checkout switch.
-   Record `main` before and after and report both SHAs.
+2. Refresh `main` to the live remote head and prune stale `origin/*`
+   remote-tracking refs without requiring a checkout switch. Record `main`
+   before and after and report both SHAs.
+   - First run `git fetch --prune origin` (no refspec, so Git prunes all
+     deleted remote-tracking refs under `origin/*`, not only `main`).
    - If `main` is checked out in a clean worktree, run
-     `git -C <that worktree> pull --ff-only --prune origin main`.
+     `git -C <that worktree> merge --ff-only origin/main`.
    - If `main` is not checked out anywhere, run
-     `git fetch --prune origin main:main` from the primary checkout. The refspec
-     has no `+`, so Git refuses anything but a fast-forward.
+     `git fetch origin main:main` from the primary checkout. The refspec has no
+     `+`, so Git refuses anything but a fast-forward.
    - If `main` is checked out in a dirty worktree, `main` cannot be updated
      safely; stop that repository and name the worktree.
-   Never use a plain `git pull`, a merge or rebase pull, a forced refspec, or a
-   reset. If local `main` has diverged from `origin/main`, or is ahead of it
-   when `main` is not checked out, the fast-forward-only update fails; stop
-   that repository and report both SHAs and the local-only commits. A `main`
-   that is ahead and checked out is left unchanged by the pull, and step 3
-   stops it the same way. If sandbox network restrictions prevent the update,
+   Never use a plain `git pull`, a non-fast-forward merge or rebase pull, a
+   forced refspec, or a reset. If local `main` has diverged from `origin/main`,
+   or is ahead of it when `main` is not checked out, the fast-forward-only
+   update fails; stop that repository and report both SHAs and the local-only
+   commits. A `main` that is ahead and checked out is left unchanged by
+   `merge --ff-only`, and step 3 stops it the same way. If sandbox network
+   restrictions prevent the update,
    retry once through the environment's permitted escalation mechanism. Do not
    change remote URLs, credentials, or Git configuration. If the retry is
    unavailable, rejected, or fails, stop that repository; cached remote-tracking
@@ -171,7 +178,11 @@ approval, and leave the rest untouched:
    using its explicit path. Immediately before removing one,
    `git -C <path> rev-parse HEAD` must equal the tip recorded for it; a
    difference stops and reassesses that candidate. Remove worktrees
-   sequentially.
+   sequentially. If any unlocked `prunable` linked worktree was recorded in
+   preflight step 1 (directory absent on disk), run `git worktree prune` once
+   to clear stale `.git/worktrees/` registrations; this never deletes any
+   branch ref, and any attached branch is still deleted in step 3 only if it
+   passed integration proof or has exact exception approval.
 3. Delete each verified local non-`main` branch with `git branch -D`, using its
    explicit name. Immediately before deleting one,
    `git rev-parse --verify refs/heads/<name>` must equal its recorded tip; a
@@ -203,8 +214,7 @@ local branch, or from a request to "clean up" without a named remote target.
 If the user asks to inspect remote branches:
 
 1. Query the live remote with `git ls-remote --heads origin`; cached `origin/*`
-   refs are not live inventory and a main-only fetch may leave stale tracking
-   refs locally.
+   refs are not live inventory.
 2. Record every live branch name and tip SHA. Establish the live default branch
    when relevant and never propose deleting it, `main`, a tag, or another ref
    outside the user's request.
