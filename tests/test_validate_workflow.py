@@ -459,12 +459,12 @@ class ValidateWorkflowTests(unittest.TestCase):
         return VALIDATOR._validate_skill_discovery(self.root, home)
 
     def test_every_canonical_skill_installed_directly_passes(self) -> None:
-        home = self.install_skills(VALIDATOR.SKILLS + ("review-document",))
+        home = self.install_skills(VALIDATOR.SKILLS + ("doc-review",))
         self.assertEqual([], self.discovery_errors(home))
 
     def test_non_stage_skill_missing_from_one_host_is_reported(self) -> None:
-        home = self.install_skills(VALIDATOR.SKILLS + ("review-document",))
-        missing = self.root / ".agents" / "skills" / "review-document"
+        home = self.install_skills(VALIDATOR.SKILLS + ("doc-review",))
+        missing = self.root / ".agents" / "skills" / "doc-review"
         missing.unlink()
         self.assertIn(
             f"Shared skill is not a symlink: {missing}", self.discovery_errors(home)
@@ -481,11 +481,11 @@ class ValidateWorkflowTests(unittest.TestCase):
         )
 
     def test_skill_linked_through_user_install_is_reported(self) -> None:
-        home = self.install_skills(VALIDATOR.SKILLS + ("repo-git-cleanup",))
-        hop = home / ".claude" / "skills" / "repo-git-cleanup"
+        home = self.install_skills(VALIDATOR.SKILLS + ("git-cleanup",))
+        hop = home / ".claude" / "skills" / "git-cleanup"
         hop.parent.mkdir(parents=True)
-        hop.symlink_to(self.root / ".agent-workflow" / "skills" / "repo-git-cleanup")
-        link = self.root / ".claude" / "skills" / "repo-git-cleanup"
+        hop.symlink_to(self.root / ".agent-workflow" / "skills" / "git-cleanup")
+        link = self.root / ".claude" / "skills" / "git-cleanup"
         link.unlink()
         link.symlink_to(hop)
         errors = self.discovery_errors(home)
@@ -909,9 +909,9 @@ class ValidateWorkflowTests(unittest.TestCase):
         self.assertNotIn(error, VALIDATOR.validate_installation(self.root))
 
     def test_skill_missing_stage_authority_route_is_reported(self) -> None:
-        skill = self.root / ".agent-workflow" / "skills" / "critique-spec" / "SKILL.md"
+        skill = self.root / ".agent-workflow" / "skills" / "spec-critique" / "SKILL.md"
         skill.parent.mkdir(parents=True)
-        skill.write_text("---\nname: critique-spec\n---\n", encoding="utf-8")
+        skill.write_text("---\nname: spec-critique\n---\n", encoding="utf-8")
         errors = VALIDATOR.validate_installation(self.root)
         self.assertTrue(
             any("does not route to references/critique.md" in error for error in errors)

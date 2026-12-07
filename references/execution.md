@@ -125,7 +125,7 @@ is the integration checkout: reviewed task commits are integrated there.
 - Record every checkout path and branch in `run.md`. A resumed run uses its
   recorded checkouts and keeps the conventions it recorded, even when they
   predate this subsection; never move an existing worktree to match this rule.
-  Removing worktrees and branches after merge belongs to `repo-git-cleanup`.
+  Removing worktrees and branches after merge belongs to `git-cleanup`.
 - A `Branch: not applicable — <reason>` package has no feature branch: create
   no feature, task or worktree branch; it runs only through the non-Git route
   its owner approved and its spec maps, recorded in `run.md`.

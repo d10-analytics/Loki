@@ -28,7 +28,7 @@ differ, the authority governs.
 - An active successor package is established:
   `references/superseded-packages.md`.
 - The branch is behind `origin/<base>`, or the final check finds a conflict:
-  `merge-conflict-repair` (Preflight, Diagnose, Classify, Material stop,
+  `git-fix-conflicts` (Preflight, Diagnose, Classify, Material stop,
   Repair). Invoking this skill already authorizes it for this branch's
   synchronization; do not ask.
 
@@ -42,7 +42,7 @@ conclusions, or materials during the cold phase.
    material inventory.
 2. Bring the branch current: fetch the live `origin/<base>` and merge it into
    the feature branch (even when it merges cleanly), resolving conflicts via
-   `merge-conflict-repair` and pausing for the owner on material ones. Record
+   `git-fix-conflicts` and pausing for the owner on material ones. Record
    the synced base; the cold review scopes to it.
 3. Start one fresh `spec-retro` agent with raw branch evidence only; persist its
    cold verdict, reviewed identities, and findings in `retrospective.md` before

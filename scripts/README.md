@@ -77,7 +77,7 @@ conditional write in at least one package of the pair. A
 `Completion Prerequisite:` row orders a pair when its target UUID resolves to
 exactly one package, whether or not the row carries a `Provisional ordering:`
 marker, across all stages and product folders. Guesses count too, so remove them
-first, as step 2 of the `provisional-ordering` skill does, to see the reviewed
+first, as step 2 of the `spec-order` skill does, to see the reviewed
 order only. The report reads its rows from Nyx's scan, so any other
 prerequisite row that the scan parses orders a pair in the same way. A row that
 does not resolve is listed as unresolved with a reason:
@@ -103,7 +103,7 @@ point here instead of keeping hand-written lists of shared files.
 
 `provisional_ordering.py` guesses a build order for draft packages that write the
 same files and records it as `Completion Prerequisite:` lines with a
-`Provisional ordering:` marker, as the `provisional-ordering` skill describes. It
+`Provisional ordering:` marker, as the `spec-order` skill describes. It
 reads the overlap report above and each package's header and File boundaries
 table, never product code. Default is a dry run; `--apply` removes prior guesses
 in scope and writes the new ones.

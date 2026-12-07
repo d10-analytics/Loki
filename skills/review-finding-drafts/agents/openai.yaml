@@ -1,4 +1,0 @@
-interface:
-  display_name: "Review Finding Drafts"
-  short_description: "Triage new findings, group the confirmed ones, and draft one spec per group"
-  default_prompt: "Use $review-finding-drafts to triage my <system or repository>'s untriaged findings and pause for my verdicts, then propose themed groups of the confirmed ones, and after my approval dispatch one drafting subagent per group to draft each package."

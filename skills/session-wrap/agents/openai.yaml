@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Wrap"
+  short_description: "Capture loose ends for a clean handoff"
+  default_prompt: "Use $session-wrap to audit this session for loose ends and update its working handoff document."

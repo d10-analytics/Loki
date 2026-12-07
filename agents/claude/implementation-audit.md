@@ -127,7 +127,7 @@ write limits, checkout, boundaries, and cold-review withholding (a cold
 reviewer's workers never open withheld specifications, audits, or materials).
 A worker runs one bounded assignment and returns; do not chain workers to avoid
 reading source yourself. A skill-level model invariant
-(`architecture-reset-repair`) takes precedence over this rule.
+(`architecture-reset`) takes precedence over this rule.
 
 ## Role obligations
 

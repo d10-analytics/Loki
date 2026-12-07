@@ -1,7 +1,7 @@
 # Shared specification workflow
 
-The shared orchestrator contract for `critique-spec`, `spec-pipeline`,
-`spec-retro`, and `architecture-reset-repair`. All `.agent-workflow/` paths resolve under
+The shared orchestrator contract for `spec-critique`, `spec-implement`,
+`spec-retro`, and `architecture-reset`. All `.agent-workflow/` paths resolve under
 `~/.agent-workflow`, a per-machine link to this machine's clone of the Loki repository
 (see its `README.md`), regardless of session cwd or package location.
 `<workspace>` means the directory that holds the tooling checkouts and
@@ -56,7 +56,7 @@ authorization needed. Nothing else in this router implicitly authorizes skill
 use or overrides this gate, except the owner's standing authorization below.
 
 Standing authorization (owner, 2026-11-02): the user's invocation of
-`spec-retro` also authorizes `merge-conflict-repair`, for that retrospective's
+`spec-retro` also authorizes `git-fix-conflicts`, for that retrospective's
 branch only and only for its **Base synchronization** step. It needs no
 per-session request. The retrospective relays this authorization and its scope
 to the delegated workers and reviewers the skill dispatches. It extends to no
@@ -99,7 +99,7 @@ whose adapters already carry it.
 
 ## Native delegation and waiting
 
-For `critique-spec`, `spec-pipeline`, `architecture-reset-repair`, and
+For `spec-critique`, `spec-implement`, `architecture-reset`, and
 `spec-retro`, choose delegation by dependency and
 agent lifetime before dispatch. Your host file (`references/hosts/`) supplies
 the actual tools; do not assume hosts expose identical tools.

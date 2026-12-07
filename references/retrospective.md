@@ -16,7 +16,7 @@ does not suppress independent review but prevents `READY`.
 
 Before the cold review, bring the feature branch current with the live remote
 default branch so the SHA reviewed and tested is the SHA the owner merges.
-Invoking this retrospective authorizes `merge-conflict-repair` for this
+Invoking this retrospective authorizes `git-fix-conflicts` for this
 branch's synchronization only (`WORKFLOW.md` **Skill authorization gate**,
 standing authorization); ask for nothing further. Relay that scope to every
 worker and reviewer the skill dispatches.

@@ -5,7 +5,7 @@ Reads the `validate_workflow.py --overlap-report` output and each package's
 header and `## File boundaries` table; never reads product code. It guesses an
 order for draft (`Under_Development`) packages that write the same files and
 records it as `Completion Prerequisite:` lines that carry a
-`Provisional ordering:` marker line (see the provisional-ordering skill).
+`Provisional ordering:` marker line (see the spec-order skill).
 
 Usage:
   provisional_ordering.py [--spec-root ROOT] --scope FOLDER [--nyx-checkout DIR]

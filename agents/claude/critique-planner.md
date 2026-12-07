@@ -37,7 +37,7 @@ never merely because a pair is `undeclared`. Delete every provisional ordering
 pair in the header block before the first `## ` heading, and only when both
 lines name the same UUID: a `Provisional ordering:` marker line together with
 the `Completion Prerequisite:` line directly above it, written by the
-`provisional-ordering` skill as an unverified guess from file overlap.
+`spec-order` skill as an unverified guess from file overlap.
 Otherwise delete an orphaned marker alone, leaving the real row above it.
 A guess is never evidence of a dependency; where reconciliation establishes a
 real one, declare it afresh without a marker. Challenge an oversized
@@ -147,7 +147,7 @@ write limits, checkout, boundaries, and cold-review withholding (a cold
 reviewer's workers never open withheld specifications, audits, or materials).
 A worker runs one bounded assignment and returns; do not chain workers to avoid
 reading source yourself. A skill-level model invariant
-(`architecture-reset-repair`) takes precedence over this rule.
+(`architecture-reset`) takes precedence over this rule.
 
 ## Role obligations
 

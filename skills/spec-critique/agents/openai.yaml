@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Critique"
+  short_description: "Sanity-check, plan, and approve one coding spec"
+  default_prompt: "Use $spec-critique to establish facts, run the sanity review (human-gated unless it recommends proceeding), and then consolidate an affirmed draft into an approved single-file specification."

@@ -194,8 +194,8 @@ Optional:
 - `nyx`, installed from Nyx `main` (a build with the Checkouts view's
   checkout-folders editor), with the folder that holds the product clones
   added as a checkout folder in that editor, the only supported way to set it.
-  Pipeline intake and resume, `merge-conflict-repair` (including a
-  retrospective's base synchronization) and `repo-git-cleanup` read checkout
+  Pipeline intake and resume, `git-fix-conflicts` (including a
+  retrospective's base synchronization) and `git-cleanup` read checkout
   state from `nyx checkouts --json` (`references/checkout-state.md`) and stop,
   with no manual fallback, when `nyx` is missing, older than the reference
   requires, or has no checkout folders configured. A machine without `nyx` can

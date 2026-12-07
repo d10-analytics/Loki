@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spec Implement"
+  short_description: "Execute an approved spec with risk-selected roles"
+  default_prompt: "Use $spec-implement to execute an approved specification with risk-selected task loops."
+

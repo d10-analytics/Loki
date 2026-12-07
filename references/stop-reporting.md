@@ -79,8 +79,8 @@ If an agent disappears without a report, inspect available agent state, ledger,
 and terminal evidence and explain what is known, what remains unknown, and the
 recommended recovery. Do not infer success, failure, or a hang from silence.
 During active work, provide a concise progress update at least every 60
-seconds where the host allows it. For `critique-spec`, `spec-pipeline`,
-`architecture-reset-repair`, and `spec-retro`,
+seconds where the host allows it. For `spec-critique`, `spec-implement`,
+`architecture-reset`, and `spec-retro`,
 intentional native waiting follows `WORKFLOW.md`'s **Native delegation and
 waiting** section instead of manufacturing unchanged-status updates: explain
 the delegation and pending next step, let the harness wait or idle for

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doc Review"
+  short_description: "Resolve document decisions one at a time"
+  default_prompt: "Use $doc-review to review a working document and resolve each remaining decision interactively."

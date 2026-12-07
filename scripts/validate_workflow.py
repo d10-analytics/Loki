@@ -48,7 +48,7 @@ def _nyx_unavailable_message(error: Exception) -> str:
         f"update the Nyx clone at {nyx_link._sibling()}."
     )
 
-SKILLS = ("critique-spec", "spec-pipeline", "spec-retro")
+SKILLS = ("spec-critique", "spec-implement", "spec-retro")
 SHARED_ROLES = {
     "design-reviewer",
     "critique-planner",
@@ -83,8 +83,8 @@ SHARED_REFERENCES = {
     "hosts/dsh.md",
 }
 SKILL_STAGE_REFERENCES = {
-    "critique-spec": "references/critique.md",
-    "spec-pipeline": "references/execution.md",
+    "spec-critique": "references/critique.md",
+    "spec-implement": "references/execution.md",
     "spec-retro": "references/retrospective.md",
 }
 LEGACY_ROLE_FILES = {
