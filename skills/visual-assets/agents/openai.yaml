@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Assets"
+  short_description: "Publication-grade infographics, flyers, carousels, and print"
+  default_prompt: "Use $visual-assets to create a publication-grade visual asset from my brief or context directory with mandatory visual QA."

@@ -10,7 +10,7 @@ links), commit, and push; other machines pick changes up with `git pull`.
 ```
 Loki/
   WORKFLOW.md          shared orchestrator contract (read once per session)
-  skills/<name>/       the 11 skills
+  skills/<name>/       the 12 skills
   roles/               canonical role contracts (source for the adapters)
   references/          stage authorities, their event companions, shared policy
   references/hosts/    per-host dispatch and waiting (claude-code, dsh)
