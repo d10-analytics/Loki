@@ -38,6 +38,13 @@ and `run.md` entry. A worker never commits. On a difficult lifecycle,
 concurrency, or invariant task, or an accepted repair whose assignment states
 fixer escalation, make the edits yourself.
 
+Before committing, make one subtractive pass over your own diff. Remove what no
+owned criterion or caller needs: unused helpers, parameters, options and
+branches, leftover scaffolding, and wrappers that hide nothing. Merge logic that
+the diff repeats or that an existing owner already provides. Keep validation,
+error paths, fallbacks, public interfaces and assertions. Stay inside the task
+boundaries, and run the focused checks after the pass.
+
 Append one compact task result to `run.md`: status, commits, files, commands,
 terminal results, the focused `--durations` seconds of the tests the task adds
 or changes, decisions within the approved design, documentation impact, and
