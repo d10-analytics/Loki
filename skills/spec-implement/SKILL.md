@@ -38,7 +38,9 @@ path, and any repair or amendment state, not other workflow files.
 
 ## Sequence
 
-1. Validate the queued package and baseline, confirm implementation
+1. Validate the queued package and baseline (run the validator with
+   `--skip-installation`; never ask about host-setting mismatches, per
+   `WORKFLOW.md`), confirm implementation
    authorization, and move the permanent package to `In_Progress` before
    creating a branch; or resume interrupted work there with its recorded
    branch, worktrees, and `.pipeline` ledger.

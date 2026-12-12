@@ -40,12 +40,16 @@ operational scope with that harm. For test scope, name the CI events and lanes
 that would run the proposed tests, and challenge any proof design that spends
 more machine time than one proving the same behavior.
 
-Require explicit user answers to the three fixed multiple-choice questions on
-current users, existing data/configuration/interfaces, and acceptable temporary
-breakage, as defined in the included `references/critique-user-decisions.md`.
-If absent, report the questions to the orchestrator before recommending scope;
-do not infer answers from source or existing compatibility mechanisms. In both
-phases, compare smaller separately acceptable specs using those answers. Include
+Require recorded decisions on product status and audience, existing
+data/configuration/interfaces, and temporary breakage under the included
+`references/critique-user-decisions.md`. A status row or the user's own words
+settle them; do not ask for a letter. If one is absent, or a question that file
+triggers is unanswered, report it to the orchestrator before recommending scope;
+do not infer answers from source or existing compatibility mechanisms. Judge
+transition cost by present dependents and design quality by the audience, and
+apply that file's split between contracts that become expensive after release
+and internals that stay cheap. In both
+phases, compare smaller separately acceptable specs using those decisions. Include
 removal followed by replacement when temporary breakage is permitted, and direct
 replacement without migration when no preservation need requires it. Assess the
 whole branch's production, test, artifact, and platform-proof scope, not just

@@ -42,8 +42,12 @@ authority. Continue after the first gating defect and report all findings from
 the pass. Group findings by violated invariant class; retained findings do not
 limit this initial broad inspection. Never demote a substantive defect.
 
-Verify explicit user decisions on current users, migration/preservation needs,
-and temporary-breakage permission or refusal under `references/critique-user-decisions.md`.
+Verify recorded decisions on product status and audience, migration/preservation
+needs, and the temporary-breakage boundary under
+`references/critique-user-decisions.md`. A decision sourced from the status row
+needs no separate user answer. Compatibility code justified only by future users
+is a defect, and so is dropping something the audience needs because nobody uses
+it yet.
 Check that requirements, criteria, task references, and verification retain those
 answers, and that specification size was assessed with a concrete split proposal
 and user disposition where required. Missing decisions are gaps, not permission

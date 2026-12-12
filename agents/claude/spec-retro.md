@@ -130,6 +130,29 @@ let it affect them. Do not write the review folder; the orchestrator files it.
 This adds no finding obligation and does not change any role's rule to omit
 unrelated drift from formal findings.
 
+## Public repositories
+
+When the target repository is public, everything committed, pushed, or posted is
+published permanently: code, comments, tests, fixtures, generated files,
+documentation, commit messages, branch names, and pull request text. None of it
+may contain:
+
+- credentials, tokens, private keys, or issued license keys;
+- names, designs, methods, or plans of the owner's private products,
+  repositories, or customers;
+- specification text, specification or workspace paths, home-directory paths,
+  host names, or personal details; or
+- real data, logs, or screenshots from private work.
+
+Use invented names and data in examples and tests. Before a push, read the whole
+outgoing diff, every outgoing commit message, and the branch name against this
+list, and run the repository's own confidentiality check when it has one. A term
+scan does not replace the read, because it misses reworded descriptions. In a
+review, a violation is a gating finding. If private content is already pushed,
+stop and tell the owner at once; do not push a cover-up commit or rewrite
+history. When a report about the problem would itself be public, do not repeat
+the content there.
+
 ## Third-level workers
 
 On Claude Code, a role may spawn nested subagents on `model: haiku` as
@@ -586,7 +609,9 @@ job was still waiting for a runner slot.
 Authorized implementation (including architecture-reset) and retrospective work
 includes ordinary feature-branch pushes and CI dispatch needed to complete that
 work. Verify the repository, configured remote, destination branch, and outgoing
-commits before pushing; exclude unrelated work. This grants no product repair
+commits before pushing; exclude unrelated work. Before pushing to a public
+repository, also make the check in `roles/_common.md` **Public repositories**.
+This grants no product repair
 authority beyond the current assignment and no pushes during read-only review.
 Main/default-branch pushes, force-pushes, merges, and publication of unrelated
 forensic branches still require explicit human authorization.

@@ -72,8 +72,8 @@ choice protects an actual contract. State the reason beside the decision rather
 than repeating implementation detail throughout the plan. Keep coherent vertical
 tasks and intermediate states consistent with the user's explicit transition
 decisions; fewer or broader tasks are not inherently simpler. During critique,
-apply `references/critique.md`'s required questions about current users,
-migration needs, and temporary breakage before choosing those constraints.
+apply `references/critique-user-decisions.md`'s product status, migration, and
+temporary-breakage rules before choosing those constraints.
 Do not assume continuous operation or migration is required. Prefer smaller
 specifications with separate acceptance points, including deliberate removal
 and later replacement when the user permits that temporary broken state.

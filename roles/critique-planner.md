@@ -27,9 +27,10 @@ natural-trigger proofs, including unchanged collaborators needed by the test
 scenario. Recheck interactions affected by decomposition or decision changes;
 do not replace composition proof with isolated component checks.
 
-Before task decomposition, check that explicit user decisions establish current
-users, migration/preservation needs, and temporary-breakage permission or refusal.
-Missing answers return to the orchestrator; do not invent either policy.
+Before task decomposition, check that recorded decisions establish product status
+and audience, migration/preservation needs, and the temporary-breakage boundary
+under `references/critique-user-decisions.md`.
+Missing decisions return to the orchestrator; do not invent any of them.
 While reconciling dependencies and boundaries, run the file-boundary overlap
 report (`validate_workflow.py --overlap-report`; read its usage in
 `scripts/README.md`).

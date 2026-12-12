@@ -46,7 +46,7 @@ Follow `critique.md`'s **Sequence and human gates**:
    worktree.
 2. Gather source facts into `spec.md`.
 3. Derive the verification matrix from its cited authorities.
-4. Ask the three fixed multiple-choice questions together and verbatim
+4. Apply the target's product status and ask only the questions it leaves open
    (`references/critique-user-decisions.md`), then run the design reviewer's
    sanity phase. A `PROCEED_TO_DESIGN` recommendation continues automatically
    under standing affirmation; every other recommendation pauses for explicit

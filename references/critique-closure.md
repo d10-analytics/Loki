@@ -44,8 +44,9 @@ snapshot, generated excerpts, manifest, or cited source.
   trigger and distinguish the canonical owner from output-equivalent paths.
 - Contract-domain coverage: enumerate applicable enum members, siblings,
   fallbacks, target distinctions, missing inputs, and ordering cases. Verify
-  explicit user answers on current users and migration/preservation needs;
-  exclude compatibility machinery lacking an approved need.
+  the recorded product status, audience, and migration/preservation decision;
+  exclude compatibility machinery lacking an approved need, and confirm that
+  nothing the audience needs was dropped for lack of present users.
 - Commit order: check explicit temporary-breakage permission or refusal and
   specification-size disposition; evaluate production-first and test-first
   states against that decision. Trace allowed failures, integration boundaries,

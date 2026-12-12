@@ -244,6 +244,15 @@ python3 ~/.agent-workflow/scripts/validate_workflow.py \
   --package "$SPEC_ROOT/<repository>/Queue/<feature>"
 ```
 
+The validator's installation checks (for example, the Claude Code session model
+in `~/.claude/settings.json` or the `dsh` default model disagreeing with the
+AGENTS.md defaults table) describe the host's setup, not the package. They do
+not affect role agents, which run on pinned adapter models. Never stop to ask
+the owner about them and never edit host settings to satisfy them: run the
+validator with `--skip-installation` and continue. Mention the skip in one line
+of the final report at most. Package, boundary, and spec errors still stop the
+stage.
+
 The stage authorities define remaining gates, artifacts, and cleanup rules.
 Do not create compatibility copies of skills, roles, or generated views.
 

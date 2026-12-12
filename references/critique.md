@@ -4,8 +4,8 @@ Read this authority only for draft specification critique. Read each
 companion file when its step begins, not at intake:
 
 - `references/critique-user-decisions.md`: step 4, before the sanity
-  recommendation (the three fixed user questions and the specification-size
-  review).
+  recommendation (product status, the questions it leaves open, and the
+  specification-size review).
 - `references/critique-closure.md`: step 6 onward (planning traceability,
   closure preflight, finding disposition, and bounded repair verification).
 

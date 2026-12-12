@@ -164,7 +164,9 @@ do not block pre-merge handoff; pending required evidence is not a failure or pa
 Authorized implementation (including architecture-reset) and retrospective work
 includes ordinary feature-branch pushes and CI dispatch needed to complete that
 work. Verify the repository, configured remote, destination branch, and outgoing
-commits before pushing; exclude unrelated work. This grants no product repair
+commits before pushing; exclude unrelated work. Before pushing to a public
+repository, also make the check in `roles/_common.md` **Public repositories**.
+This grants no product repair
 authority beyond the current assignment and no pushes during read-only review.
 Main/default-branch pushes, force-pushes, merges, and publication of unrelated
 forensic branches still require explicit human authorization.

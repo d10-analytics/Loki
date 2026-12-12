@@ -26,9 +26,10 @@ natural-trigger proofs, including unchanged collaborators needed by the test
 scenario. Recheck interactions affected by decomposition or decision changes;
 do not replace composition proof with isolated component checks.
 
-Before task decomposition, check that explicit user decisions establish current
-users, migration/preservation needs, and temporary-breakage permission or refusal.
-Missing answers return to the orchestrator; do not invent either policy.
+Before task decomposition, check that recorded decisions establish product status
+and audience, migration/preservation needs, and the temporary-breakage boundary
+under `references/critique-user-decisions.md`.
+Missing decisions return to the orchestrator; do not invent any of them.
 While reconciling dependencies and boundaries, run the file-boundary overlap
 report (`validate_workflow.py --overlap-report`; read its usage in
 `scripts/README.md`).
@@ -132,6 +133,29 @@ investigate further. Keep it separate from findings and verdicts, and do not
 let it affect them. Do not write the review folder; the orchestrator files it.
 This adds no finding obligation and does not change any role's rule to omit
 unrelated drift from formal findings.
+
+## Public repositories
+
+When the target repository is public, everything committed, pushed, or posted is
+published permanently: code, comments, tests, fixtures, generated files,
+documentation, commit messages, branch names, and pull request text. None of it
+may contain:
+
+- credentials, tokens, private keys, or issued license keys;
+- names, designs, methods, or plans of the owner's private products,
+  repositories, or customers;
+- specification text, specification or workspace paths, home-directory paths,
+  host names, or personal details; or
+- real data, logs, or screenshots from private work.
+
+Use invented names and data in examples and tests. Before a push, read the whole
+outgoing diff, every outgoing commit message, and the branch name against this
+list, and run the repository's own confidentiality check when it has one. A term
+scan does not replace the read, because it misses reworded descriptions. In a
+review, a violation is a gating finding. If private content is already pushed,
+stop and tell the owner at once; do not push a cover-up commit or rewrite
+history. When a report about the problem would itself be public, do not repeat
+the content there.
 
 ## Third-level workers
 
@@ -398,8 +422,8 @@ choice protects an actual contract. State the reason beside the decision rather
 than repeating implementation detail throughout the plan. Keep coherent vertical
 tasks and intermediate states consistent with the user's explicit transition
 decisions; fewer or broader tasks are not inherently simpler. During critique,
-apply `references/critique.md`'s required questions about current users,
-migration needs, and temporary breakage before choosing those constraints.
+apply `references/critique-user-decisions.md`'s product status, migration, and
+temporary-breakage rules before choosing those constraints.
 Do not assume continuous operation or migration is required. Prefer smaller
 specifications with separate acceptance points, including deliberate removal
 and later replacement when the user permits that temporary broken state.
@@ -412,34 +436,59 @@ Use existing decision, criterion, and review records for this reasoning.
 Companion to `references/critique.md` (step 4). Design reviewers, planners, and
 closers apply the same rules when checking the recorded answers.
 
-For every critique, explicitly establish the three decisions below with the
-user before recommending scope or decomposition. Reuse clear answers already
-given for this effort; do not repeat answered questions on resume. Repository
-contents, release tags, existing migration code, and an agent's preference
-cannot supply the user's answers. Unknown is not yes or no. Continue safe fact
-gathering while an answer is pending, but do not choose dependent architecture,
-add migration work, or finalize decomposition.
+Two different facts shape a design. Never use one to answer the other:
 
-Present all three questions together in one multiple-choice prompt, using the
-fixed questions, option letters, labels, and order below verbatim every time.
-Use the host's multiple-choice tool when available (one question per entry,
-free-text "Other" permitted); otherwise list them numbered with lettered options
-and accept a compact reply such as `1B 2A 3B`. Never add, drop, reword, reorder,
-or mark options; state any evidence-based expectation in the context instead.
-Before the prompt, give the brief effort-specific context the material-decision
-contract requires: the affected workflow, the existing data, configuration, or
-interfaces at stake, and a concrete example of what would stop working during
-a removal/replacement sequence in this effort (for example, removing an old
-launcher in one branch and restoring launch through its replacement in the next).
+- **Who depends on it today** sets what is owed to existing installations:
+  migration, compatibility, and notice.
+- **Who it is built for** sets what the design must do well: the users,
+  concurrency, permissions, failure handling, and documentation it must support.
 
-1. **Current users.** “Who currently uses or depends on the affected feature or
-   project?”
-   - **A. Nobody yet** — not in use or deployed, including by you.
-   - **B. Only you** — your own use, data, or configuration; no other users or
-     deployments.
-   - **C. Others** — other people, installations, or downstream consumers
-     depend on it.
-2. **Existing data, configuration, and interfaces.** “What must happen to the
+## Product status
+
+Both facts come from the target product's row in the workspace `AGENTS.md`
+**Product status** table, which the authority snapshot carries. The owner
+maintains that table, so a row is the user's answer. Repository contents,
+release tags, version numbers, and existing migration code are not. Apply the
+row's defaults without asking:
+
+| Status | Who depends on it today | Existing formats and interfaces | Temporary breakage |
+| --- | --- | --- | --- |
+| `unreleased` | Only the owner | Replace directly; no migration or compatibility | Within a branch only |
+| `public` | Assume outside users who cannot be listed or contacted | Ask question 1 before breaking one they can rely on | Within a branch only |
+| `released` | Installed customers | Ask question 1 before breaking one they can rely on | Within a branch only |
+
+An interface outside users can rely on is a documented command, option, output,
+configuration key, saved file, or importable API. Internal code is not one.
+
+State the status, the audience, and the resulting defaults in one or two
+sentences, then continue. Ask only what the row does not settle:
+
+- **No row for the product:** ask for its status and audience, and propose the
+  row to add.
+- **Saved data would be lost:** the change would discard or reset the owner's
+  saved data that the product cannot recreate. Ask question 1, naming the items.
+  A status is never deletion authority.
+- **An outside interface would break** on a `public` or `released` product: ask
+  question 1, naming the interface.
+- **One branch cannot hold the work**, so main would be broken between merges,
+  or a commit inside the branch must not break the feature: ask question 2.
+
+An answer in the user's own words is an answer. Map it, state the mapping in one
+sentence, and continue. "Pre-release" means `unreleased`. Ask a follow-up only
+when two readings would produce different designs, and name that difference.
+A current statement from the user overrides the row; point out the stale row.
+Reuse answers already given for this effort. Older packages number them
+differently: 1 is current users, 2 is existing items, and 3 is temporary
+breakage, with the same letters for 2 and 3 as below. An older "Others" answer
+that names only future customers describes the audience, not present dependents.
+
+Ask triggered questions together, with the wording and option letters below.
+First give the context the material-decision contract requires: the affected
+workflow, the named items at stake, and a concrete example of what would be lost
+or stop working. Continue safe fact gathering while an answer is pending, but do
+not choose the architecture that depends on it or finalize decomposition.
+
+1. **Existing data, configuration, and interfaces.** “What must happen to the
    existing data, configuration, or interfaces this change affects?”
    - **A. Nothing to preserve** — replace directly; the named existing items
      may be discarded or reset.
@@ -448,8 +497,8 @@ launcher in one branch and restoring launch through its replacement in the next)
    - **C. One-time migration** — convert existing items once; no ongoing
      support for the old form.
    - **D. Keep old and new working** — compatibility for a stated period for a
-     named consumer.
-3. **Temporary breakage.** “May the affected feature be broken while this work
+     named consumer, or for a `public` product's assumed outside users.
+2. **Temporary breakage.** “May the affected feature be broken while this work
    lands?”
    - **A. Across merges** — may stay broken between smaller specs merged into
      main until the named restoration spec lands.
@@ -457,25 +506,52 @@ launcher in one branch and restoring launch through its replacement in the next)
      merge into main must leave it working.
    - **C. Never** — every commit keeps it working.
 
-Interpret answers strictly. 2A is reset/discard authority only for the items
-named in the context; absence of users is not deletion authority, and having no
-external users does not make the user's own saved data disposable. 2C and 2D
-require the identified need and, for 2D, the consumer and period; having users
-does not mean every change needs a migration. Do not add dual paths, adapters,
-version negotiation, staged deprecation, or backfills for hypothetical
-consumers. 3A makes the restoration spec in the split plan the restoration point.
-Treat an "Other" answer that does not map unambiguously to one option, or an
-incoherent combination such as 1A with 2D, as unanswered and ask one short
-follow-up. Never infer permission or refusal.
+"Nothing to preserve" covers only the items named in the context. Having users
+does not mean every change needs a migration. "Across merges" makes the
+restoration spec in the split plan the restoration point.
 
-Record the answers, by option letter and label, and rationale in `D-`
-decisions in `spec.md`, including an explicit migration/no-migration conclusion
-and the permitted breakage boundary.
+## Design for the audience, not for today's user count
+
+- **Never add machinery for future users.** Migrations, dual paths, adapters,
+  version negotiation, staged deprecation, and backfills need a present
+  dependent. On an `unreleased` product, changing a format or interface costs
+  only the code edit.
+- **Never cut what the audience needs because nobody uses it yet.** "Only the
+  owner today" does not justify dropping concurrent users, permissions, failure
+  handling, or documentation that the audience requires.
+- **Settle now what becomes expensive after release:** stored formats,
+  client/server contracts, public APIs, install layout, and permission
+  boundaries. Where the change touches one, recommend the shape the audience
+  needs even when it costs a larger refactor now.
+- **Keep the rest as simple as the present need allows.** Internal structure
+  stays cheap to change after release. Future maintainability alone does not
+  justify an abstraction there, and the change does not extend to contracts it
+  otherwise leaves alone.
+
+When a refactor's cost is weighed against maintainability, say which of these
+groups each affected part belongs to, and what the same change would cost after
+release.
+
+## Public repositories
+
+Treat every `public` target as published from its first push. Give its spec an
+anti-requirement that nothing in the shared role contract's **Public
+repositories** list reaches the repository, and a proof that the outgoing diff
+and messages were checked. The specification itself stays in private storage.
+
+## Record the decisions
+
+Record the product status, its audience, the treatment of existing items, and
+the breakage boundary as `D-` decisions in `spec.md`, each with its source (the
+status row or the user's answer) and rationale. Include an explicit
+migration/no-migration conclusion. Name the audience separately from present
+dependents; never write that other installations exist unless one does or the
+status is `public` or `released`.
 Translate them into R-/AR-, AC-, dependency, and verification obligations so
-fresh roles and generated task excerpts receive the actual policy. If there is
-no transition to perform, record that conclusion from the user's answers rather
-than silently omitting the questions. Ask again only when new scope or evidence
-materially exceeds the recorded answer.
+fresh roles and generated task excerpts receive the actual policy. Ask again
+only when new scope or evidence materially exceeds the recorded decision.
+
+## Temporary breakage and specification size
 
 Approved temporary breakage is an intentional intermediate acceptance state.
 Name its expected failing behavior/checks, the unaffected guarantees, and the
@@ -550,8 +626,9 @@ snapshot, generated excerpts, manifest, or cited source.
   trigger and distinguish the canonical owner from output-equivalent paths.
 - Contract-domain coverage: enumerate applicable enum members, siblings,
   fallbacks, target distinctions, missing inputs, and ordering cases. Verify
-  explicit user answers on current users and migration/preservation needs;
-  exclude compatibility machinery lacking an approved need.
+  the recorded product status, audience, and migration/preservation decision;
+  exclude compatibility machinery lacking an approved need, and confirm that
+  nothing the audience needs was dropped for lack of present users.
 - Commit order: check explicit temporary-breakage permission or refusal and
   specification-size disposition; evaluate production-first and test-first
   states against that decision. Trace allowed failures, integration boundaries,
@@ -794,7 +871,9 @@ do not block pre-merge handoff; pending required evidence is not a failure or pa
 Authorized implementation (including architecture-reset) and retrospective work
 includes ordinary feature-branch pushes and CI dispatch needed to complete that
 work. Verify the repository, configured remote, destination branch, and outgoing
-commits before pushing; exclude unrelated work. This grants no product repair
+commits before pushing; exclude unrelated work. Before pushing to a public
+repository, also make the check in `roles/_common.md` **Public repositories**.
+This grants no product repair
 authority beyond the current assignment and no pushes during read-only review.
 Main/default-branch pushes, force-pushes, merges, and publication of unrelated
 forensic branches still require explicit human authorization.
