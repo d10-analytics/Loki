@@ -42,8 +42,15 @@ rebaseline trigger. Stop for collision resolution when the same document
 shows a branch named by `Branch:` in any clone of that repository group, when
 that name's `package_branches` remote state is not `absent`, when any
 worktree is registered at the planned worktree path, or when that folder
-exists. Require implementation authorization before moving the whole
-permanent package to `<spec-root>/<repository>/In_Progress/<feature>/`. Preserve
+exists.
+
+The user's invocation of `spec-implement` for a package is the implementation
+authorization. It covers moving the package, creating the feature branch, task
+branches and worktrees, commits, feature-branch pushes and CI dispatch. Do not
+ask for any of these again. It overrides any earlier note that the package was
+not yet authorized. It does not cover merging or changes outside the approved
+package. Record it in `run.md`, then move the whole permanent package to
+`<spec-root>/<repository>/In_Progress/<feature>/`. Preserve
 its grouping path, reject an occupied destination, and verify source absence and
 destination validation before creating the feature branch
 (**Branches and worktrees**) and an execution copy under
