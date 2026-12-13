@@ -149,6 +149,13 @@ A conflict means the base moved during the retrospective: do not write
 `READY`; return to **Base synchronization**, review the new resolution as a
 repair under `references/repair-review.md`, and refresh affected checks.
 
+Also before writing `Status: READY`, fetch `origin <head>` and require `git
+rev-parse HEAD` to equal `git rev-parse origin/<head>`, so a pull request holds
+every local commit; reused CI evidence does not show that. If the local branch
+is only ahead, push under `verification.md` **Feature-branch pushes** and check
+again. If it has diverged or the push fails, do not write `READY`. Record the
+matching SHA.
+
 Write `retrospective.md` with `Retrospective contract: current` and only
 applicable sections, in order: Final status and exact-HEAD evidence;
 Merge-gating findings and resolutions; Documentation and material changes;

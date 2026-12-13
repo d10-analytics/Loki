@@ -40,10 +40,10 @@ path, and any repair or amendment state, not other workflow files.
 
 1. Validate the queued package and baseline (run the validator with
    `--skip-installation`; never ask about host-setting mismatches, per
-   `WORKFLOW.md`), confirm implementation
-   authorization, and move the permanent package to `In_Progress` before
-   creating a branch; or resume interrupted work there with its recorded
-   branch, worktrees, and `.pipeline` ledger.
+   `WORKFLOW.md`), record the implementation
+   authorization that this invocation grants, and move the permanent package
+   to `In_Progress` before creating a branch; or resume interrupted work there
+   with its recorded branch, worktrees, and `.pipeline` ledger.
 2. Generate task excerpts, select the risk profile, and validate waves.
 3. Dispatch implementation and independent review per wave in isolated
    worktrees; integrate reviewed work in task order. Implementers
